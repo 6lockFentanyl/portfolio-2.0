@@ -1,0 +1,228 @@
+:root {
+    --bs-primary-rgb: 146, 86, 81;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.sidebar {
+    width: 180px;
+}
+
+main {
+    min-height: 100vh;
+    background:
+        linear-gradient(to bottom,
+            transparent 35%,
+            rgba(var(--bs-body-bg-rgb), 0.08) 50%,
+            rgba(var(--bs-body-bg-rgb), 0.30) 65%,
+            rgba(var(--bs-body-bg-rgb), 0.70) 80%,
+            var(--bs-body-bg) 90%,
+            var(--bs-body-bg) 100%
+        ) right top / 100% 56.25vw no-repeat,
+        url("https://pbs.twimg.com/media/GJh0tr7WwAAESbK?format=jpg&name=large") right top / 100% auto no-repeat;
+}
+html[data-bs-theme="light"] main h1 {
+    color: #000000 !important;
+}
+main h1 {
+    font-family: "Fjalla One", sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5.6rem);
+    white-space: nowrap;
+}
+
+main h1 .display-3 {
+    font-size: clamp(2.5rem, 6vw, 5.6rem);
+}
+
+/* área dos quatro ícones ao redor da Clove */
+.quadro-menu {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(400px, 55vw, 700px);
+    height: clamp(260px, 38vw, 390px);
+}
+
+/* posicionamento dos quatro cantos */
+.item-menu {
+    position: absolute;
+    animation: entrada 0.7s ease both;
+}
+
+.botao-sobre {
+    top: 0;
+    left: 0;
+}
+
+.botao-habilidades {
+    top: 0;
+    right: 0;
+}
+
+.botao-timeline {
+    bottom: 0;
+    left: 0;
+}
+
+.botao-alem {
+    bottom: 0;
+    right: 0;
+}
+
+/* ícones sem quadrados individuais */
+.habilidade-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.habilidade-button:hover,
+.habilidade-button:focus {
+    background: transparent;
+    border: 0;
+}
+
+.habilidade-button img {
+    display: block;
+    width: clamp(48px, 7vw, 100px);
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.habilidade-button img:hover {
+    transform: scale(1.15);
+}
+
+/* descrição ao passar o mouse */
+.preview {
+    display: none;
+    width: 220px;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.item-menu:hover .preview {
+    display: block;
+}
+
+/* animação de entrada */
+@keyframes entrada {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* telas médias */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .sidebar {
+        width: 145px;
+    }
+
+    .quadro-menu {
+        width: clamp(380px, 58vw, 620px);
+        height: clamp(250px, 35vw, 340px);
+        top: 43%;
+    }
+
+    main {
+        background-size: auto 92%;
+        background-position: right top;
+    }
+}
+
+/* celulares e tablets pequenos */
+@media (max-width: 767.98px) {
+    .sidebar {
+        width: 100%;
+        height: 65px;
+        left: 0;
+        margin-left: 0 !important;
+        background-color: var(--bs-body-bg);
+    }
+
+    .sidebar img {
+        width: 55px !important;
+        margin: 0 auto !important;
+    }
+
+    main {
+        min-height: 100svh;
+        padding-top: 65px;
+        background-size: auto 62%;
+        background-position: center 65px;
+    }
+
+    main h1 {
+        position: absolute !important;
+        bottom: 3vh !important;
+        left: 50%;
+        transform: translateX(-50%) !important;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 8px !important;
+        font-size: clamp(1.8rem, 7vw, 3rem);
+        white-space: normal;
+    }
+
+    main h1 .fs-5 {
+        font-size: clamp(.85rem, 3vw, 1.1rem) !important;
+    }
+
+    main h1 .display-3 {
+        font-size: clamp(2rem, 8vw, 3.2rem);
+    }
+
+    .quadro-menu {
+        top: 43%;
+        left: 50%;
+        width: 78vw;
+        height: 30vh;
+        min-height: 200px;
+        max-height: 280px;
+    }
+
+    .habilidade-button img {
+        width: clamp(42px, 10vw, 65px);
+    }
+
+    .preview {
+        display: none !important;
+    }
+}
+
+/* celulares bem estreitos */
+@media (max-width: 360px) {
+    .quadro-menu {
+        width: 82vw;
+        height: 26vh;
+    }
+
+    .habilidade-button img {
+        width: 42px;
+    }
+
+    main h1 .display-3 {
+        font-size: 1.9rem;
+    }
+}
+
+/* monitores grandes */
+@media (min-width: 1600px) {
+    .quadro-menu {
+        width: 700px;
+        height: 390px;
+    }
+}
